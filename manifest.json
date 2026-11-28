@@ -1,0 +1,19 @@
+{
+  "name": "タコスのチーちゃん FF14チェッカー",
+  "short_name": "チーちゃん",
+  "description": "FF14の日課・週課を管理する個人用ファンチェッカー",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2a160c",
+  "theme_color": "#2a160c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
