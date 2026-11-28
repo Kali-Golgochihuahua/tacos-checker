@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AUNT TII'S TACOS &amp; CHECKER</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="theme-color" content="#2a160c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="チーちゃん" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div class="toast" id="toast"></div>
+
+  <div class="app-shell">
+    <header class="stall-header" id="stallHeader">
+      <button class="theme-btn" id="themeBtn" aria-label="昼夜テーマ切替">🌙</button>
+
+      <div class="custom-hero-wrap">
+        <img id="customHeroImg" class="custom-hero-img" alt="カスタムヘッダー画像" />
+      </div>
+
+      <div class="default-hero">
+        <div class="signboard-wrap">
+          <div class="ropes"><span class="rope"></span><span class="rope"></span></div>
+          <div class="wood-sign">
+            <div class="sign-title">★ AUNT TII'S TACOS ★</div>
+            <div class="sign-sub">🌮 &amp; CHECKER 🌮</div>
+          </div>
+        </div>
+
+        <svg class="garland-svg" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,4 Q200,26 400,4" fill="none" stroke="#2a1207" stroke-width="2.5"/>
+          <polygon points="10,7 36,12 20,27" fill="#d9422b" stroke="#2a1207" stroke-width="1.5"/>
+          <polygon points="44,11 72,15 55,29" fill="#f3b634" stroke="#2a1207" stroke-width="1.5"/>
+          <polygon points="80,15 108,18 92,31" fill="#359c87" stroke="#2a1207" stroke-width="1.5"/>
+          <polygon points="116,18 144,20 129,32" fill="#e86f2c" stroke="#2a1207" stroke-width="1.5"/>
+          <polygon points="154,20 182,21 168,32" fill="#5da644" stroke="#2a1207" stroke-width="1.5"/>
+          <polygon points="218,21 246,20 232,32" fill="#d9422b" stroke="#2a1207" stroke-width="1.5"/>
+          <polygon points="256,20 284,18 271,32" fill="#f3b634" stroke="#2a1207" stroke-width="1.5"/>
+          <polygon points="292,18 320,15 308,31" fill="#359c87" stroke="#2a1207" stroke-width="1.5"/>
+          <polygon points="328,15 356,11 345,29" fill="#e86f2c" stroke="#2a1207" stroke-width="1.5"/>
+          <polygon points="364,12 390,7 380,27" fill="#5da644" stroke="#2a1207" stroke-width="1.5"/>
+        </svg>
+
+        <div class="hero-scene">
+          <div class="speech-bubble" id="speechBubble">美味そうだにゃ！🐾</div>
+          <svg class="hero-svg" id="heroSvg" viewBox="0 0 380 155" role="img" aria-label="タコスとファットキャット">
+            <rect x="0" y="118" width="380" height="37" fill="#6d3c1e"/>
+            <line x1="0" y1="118" x2="380" y2="118" stroke="#2a1207" stroke-width="3"/>
+            <line x1="0" y1="132" x2="380" y2="132" stroke="#4f2812" stroke-width="1.5" opacity="0.7"/>
+            <ellipse cx="185" cy="134" rx="115" ry="12" fill="rgba(26,10,3,0.45)"/>
+            <g id="tacoArt">
+              <path d="M84,120 C76,92 98,55 138,38 C162,28 190,28 210,42 C218,48 214,68 202,80 L108,125 Z" fill="#68b03c" stroke="#2d1508" stroke-width="3"/>
+              <circle cx="116" cy="60" r="10" fill="#d93b29" stroke="#2d1508" stroke-width="2.5"/>
+              <circle cx="152" cy="40" r="11" fill="#e8582c" stroke="#2d1508" stroke-width="2.5"/>
+              <path d="M126,52 Q145,42 162,56 Q142,66 126,52 Z" fill="#ffcf44" stroke="#2d1508" stroke-width="2"/>
+              <path d="M98,86 Q114,72 128,88 Q112,100 98,86 Z" fill="#8b421f" stroke="#2d1508" stroke-width="2"/>
+              <path d="M92,126 C88,74 134,34 196,42 C226,46 244,68 242,102 L222,126 Z" fill="#f3be36" stroke="#2d1508" stroke-width="3.2"/>
+              <path d="M106,120 C106,80 144,48 192,53" fill="none" stroke="#ffdf7a" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+              <circle cx="132" cy="84" r="3" fill="#c9801d" opacity="0.7"/>
+              <circle cx="160" cy="68" r="2.5" fill="#c9801d" opacity="0.7"/>
+              <circle cx="145" cy="104" r="3.5" fill="#c9801d" opacity="0.65"/>
+              <circle cx="176" cy="88" r="2.5" fill="#c9801d" opacity="0.65"/>
+              <path d="M84,122 C86,108 98,108 102,124 C95,129 86,128 84,122 Z" fill="#77be43" stroke="#2d1508" stroke-width="2.5"/>
+            </g>
+            <g class="fatcat-group" id="fatcatGroup">
+              <path d="M266,112 C281,110 286,122 276,128 C270,131 262,127 262,122" fill="#f7e8d8" stroke="#2d1508" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="258" cy="79" rx="9" ry="7" transform="rotate(-18 258 79)" fill="#ffffff" stroke="#2d1508" stroke-width="2.8"/>
+              <path d="M164,116 C158,96 172,72 204,70 C236,68 272,78 275,104 C278,125 256,134 222,135 C186,136 168,130 164,116 Z" fill="#fffdf9" stroke="#2d1508" stroke-width="3.2"/>
+              <path d="M174,126 C198,134 246,134 266,122 C258,131 236,135 212,135 C190,135 178,131 174,126 Z" fill="#efe2d2"/>
+              <path d="M214,70 C230,69 246,74 252,83 C242,87 228,84 218,78 Z" fill="#c9854a" opacity="0.9"/>
+              <path d="M236,72 C248,74 256,79 258,85 C249,86 242,82 236,72 Z" fill="#5e3a24"/>
+              <path d="M166,94 C172,82 184,74 196,72 C192,82 182,91 170,97 Z" fill="#6b442b"/>
+              <path d="M178,79 C186,74 195,72 202,73 C199,80 190,85 182,86 Z" fill="#cf8a4e"/>
+              <path d="M165,93 L156,82 L175,83 Z" fill="#6b442b" stroke="#2d1508" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M164,90 L160,84 L170,85 Z" fill="#f3b2b0"/>
+              <path d="M168,118 L158,128 L178,127 Z" fill="#fffdf9" stroke="#2d1508" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M168,121 L163,126 L173,125 Z" fill="#f3b2b0"/>
+              <path d="M210,74 C216,66 227,68 227,76 C227,82 218,86 212,83" fill="#fffdf9" stroke="#2d1508" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="220" cy="76" r="1.8" fill="#f0a8a8"/>
+              <path d="M202,126 C200,117 209,112 216,117 C221,121 218,131 209,131" fill="#fffdf9" stroke="#2d1508" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="211" cy="123" r="1.8" fill="#f0a8a8"/>
+              <path d="M264,122 C272,124 277,118 273,113" fill="#fffdf9" stroke="#2d1508" stroke-width="2.8" stroke-linecap="round"/>
+              <ellipse cx="183" cy="96" rx="4.2" ry="2.6" fill="#f6a7a7" opacity="0.8"/>
+              <ellipse cx="185" cy="117" rx="4.2" ry="2.6" fill="#f6a7a7" opacity="0.8"/>
+              <g id="faceNormal">
+                <circle cx="177" cy="98" r="2.7" fill="#2d1508"/>
+                <circle cx="176" cy="97" r="0.9" fill="#ffffff"/>
+                <circle cx="178" cy="113" r="2.7" fill="#2d1508"/>
+                <circle cx="177" cy="112" r="0.9" fill="#ffffff"/>
+              </g>
+              <g id="faceHappy" style="display:none;">
+                <path d="M174,100 Q177,95 180,100" fill="none" stroke="#2d1508" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M175,115 Q178,110 181,115" fill="none" stroke="#2d1508" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+              <polygon points="171,105 174,103.5 174,106.5" fill="#e88a8a"/>
+              <path d="M175,105.5 C179,102 183,103.5 181,106.5 C183,109 179,110.5 175,107" fill="none" stroke="#2d1508" stroke-width="2" stroke-linecap="round"/>
+              <line x1="184" y1="90" x2="191" y2="87" stroke="#2d1508" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="187" y1="121" x2="194" y2="124" stroke="#2d1508" stroke-width="1.3" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="timer-bar">
+      <div class="timer-row">🕒 日課リセットまで：<span class="timer-val" id="dailyCountdown">--時間--分</span></div>
+      <div class="timer-row">📅 週課リセットまで：<span class="timer-val" id="weeklyCountdown">--日 --時間</span></div>
+    </div>
+
+    <main class="ethnic-frame">
+      <div class="board-inner">
+        <svg class="corner-leaf leaf-tl" viewBox="0 0 60 60" aria-hidden="true"><path d="M0,0 C22,2 40,14 48,34 C30,30 16,20 0,32 Z" fill="#3a8a47" stroke="#204f28" stroke-width="1.5"/><path d="M0,0 C4,22 14,42 30,52 C14,46 4,34 0,18 Z" fill="#52a852" stroke="#204f28" stroke-width="1.5"/><circle cx="14" cy="14" r="7" fill="#f36c4f" stroke="#7d2213" stroke-width="1.5"/><circle cx="14" cy="14" r="2.5" fill="#ffe169"/></svg>
+        <svg class="corner-leaf leaf-tr" viewBox="0 0 60 60" aria-hidden="true"><path d="M0,0 C22,2 40,14 48,34 C30,30 16,20 0,32 Z" fill="#3a8a47" stroke="#204f28" stroke-width="1.5"/><path d="M0,0 C4,22 14,42 30,52 C14,46 4,34 0,18 Z" fill="#52a852" stroke="#204f28" stroke-width="1.5"/><circle cx="14" cy="14" r="7" fill="#f5b935" stroke="#8a5210" stroke-width="1.5"/><circle cx="14" cy="14" r="2.5" fill="#e8582c"/></svg>
+        <svg class="corner-leaf leaf-bl" viewBox="0 0 60 60" aria-hidden="true"><path d="M0,0 C22,2 40,14 48,34 C30,30 16,20 0,32 Z" fill="#3a8a47" stroke="#204f28" stroke-width="1.5"/><path d="M0,0 C4,22 14,42 30,52 C14,46 4,34 0,18 Z" fill="#52a852" stroke="#204f28" stroke-width="1.5"/><circle cx="14" cy="14" r="7" fill="#f5b935" stroke="#8a5210" stroke-width="1.5"/><circle cx="14" cy="14" r="2.5" fill="#e8582c"/></svg>
+        <svg class="corner-leaf leaf-br" viewBox="0 0 60 60" aria-hidden="true"><path d="M0,0 C22,2 40,14 48,34 C30,30 16,20 0,32 Z" fill="#3a8a47" stroke="#204f28" stroke-width="1.5"/><path d="M0,0 C4,22 14,42 30,52 C14,46 4,34 0,18 Z" fill="#52a852" stroke="#204f28" stroke-width="1.5"/><circle cx="14" cy="14" r="7" fill="#f36c4f" stroke="#7d2213" stroke-width="1.5"/><circle cx="14" cy="14" r="2.5" fill="#ffe169"/></svg>
+
+        <div class="board-content">
+          <section class="tab-pane active" id="tab-daily">
+            <div class="sec-head">
+              <div class="sec-title">🌮 日課（毎日 0:00 リセット）</div>
+              <div class="sec-badge" id="dailyProgressBadge">0 / 0</div>
+            </div>
+            <div class="task-list" id="dailyList"></div>
+
+            <div class="sec-head weekly">
+              <div class="sec-title">🌶️ 主要な週課（火曜 17:00）</div>
+              <div class="sec-badge" id="weeklyDigestBadge">0 / 3</div>
+            </div>
+            <div class="task-list" id="weeklyDigestList"></div>
+          </section>
+
+          <section class="tab-pane" id="tab-weekly">
+            <div class="sec-head weekly" style="margin-top:4px;">
+              <div class="sec-title">🌶️ 週課すべて（火曜 17:00 リセット）</div>
+              <div class="sec-badge" id="weeklyProgressBadge">0 / 0</div>
+            </div>
+            <div class="task-list" id="weeklyList"></div>
+          </section>
+
+          <section class="tab-pane" id="tab-meters">
+            <div class="sec-head" style="margin-top:4px;">
+              <div class="sec-title">📊 週制限メーター＆スタンプ帳</div>
+              <div class="sec-badge">自動連動</div>
+            </div>
+
+            <div class="meter-card">
+              <div class="meter-head">
+                <div class="meter-title">💎 週制限トークン</div>
+                <div class="meter-num" id="tomeText">0 / 450</div>
+              </div>
+              <div class="big-bar"><div class="big-bar-fill" id="tomeBar" style="width:0%"></div></div>
+              <div class="btn-row">
+                <button class="pill-btn sub" data-tome="-50">-50</button>
+                <button class="pill-btn" data-tome="10">+10</button>
+                <button class="pill-btn" data-tome="40">+40</button>
+                <button class="pill-btn" data-tome="100">+100</button>
+                <button class="pill-btn" data-tome="max">MAX</button>
+                <button class="pill-btn sub" data-tome="reset">0</button>
+              </div>
+            </div>
+
+            <div class="meter-card">
+              <div class="meter-head">
+                <div class="meter-title">🌮 お得意様取引（合計）</div>
+                <div class="meter-num" id="customTotalText">0 / 12</div>
+              </div>
+              <div class="big-bar"><div class="big-bar-fill green" id="customTotalBar" style="width:0%"></div></div>
+              <div class="btn-row" style="margin-bottom:10px;">
+                <button class="pill-btn sub" data-custom-other="-1">その他 -1</button>
+                <button class="pill-btn" data-custom-other="1">その他 +1</button>
+                <button class="pill-btn" data-custom-other="6">その他 +6</button>
+              </div>
+              <div class="meter-head">
+                <div class="meter-title" style="font-size:13px;">🐱 うち チーちゃん納品</div>
+                <div class="meter-num" id="tiiText" style="font-size:13.5px;">0 / 6</div>
+              </div>
+              <div class="big-bar" style="height:10px;"><div class="big-bar-fill" id="tiiBar" style="width:0%"></div></div>
+              <div class="btn-row">
+                <button class="pill-btn sub" data-tii="-1">-1</button>
+                <button class="pill-btn" data-tii="1">+1</button>
+                <button class="pill-btn" data-tii="6">MAX(6)</button>
+                <button class="pill-btn sub" data-custom-reset="1">両方リセット</button>
+              </div>
+            </div>
+
+            <div class="meter-card">
+              <div class="meter-head">
+                <div class="meter-title">🐾 クロの空想帳スタンプ</div>
+                <div class="meter-num" id="khloeText">0 / 9</div>
+              </div>
+              <div class="stamp-grid" id="khloeGrid"></div>
+              <div class="btn-row">
+                <button class="pill-btn" id="khloeAllBtn">全部押す</button>
+                <button class="pill-btn sub" id="khloeClearBtn">クリア</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab-pane" id="tab-manage">
+            <div class="sec-head" style="margin-top:4px;">
+              <div class="sec-title">⚙️ カスタマイズ・管理</div>
+            </div>
+
+            <div class="manage-card">
+              <h3 class="manage-title">🖼️ ヘッダー画像の差し替え</h3>
+              <input type="file" id="heroFileInput" accept="image/*" style="display:none;" />
+              <div class="btn-row">
+                <button class="action-btn" id="pickHeroBtn" style="flex:1;">📷 画像を選ぶ</button>
+                <button class="action-btn secondary" id="resetHeroBtn" style="flex:1;">標準イラストに戻す</button>
+              </div>
+              <p class="note-text">スマホ内の好きなイラストや完成イメージを上部ヘッダーに差し替えて端末内に保存できます。</p>
+            </div>
+
+            <div class="manage-card">
+              <h3 class="manage-title">➕ 日課・週課を追加</h3>
+              <select class="field" id="newCat">
+                <option value="daily">🌮 日課に追加</option>
+                <option value="weekly">🌶️ 週課に追加</option>
+              </select>
+              <input class="field" id="newLabel" type="text" placeholder="項目名（例：エキルレ、零式消化など）" maxlength="40" />
+              <input class="field" id="newSub" type="text" placeholder="メモ（任意・例：毎日コツコツ）" maxlength="60" />
+              <button class="action-btn" id="addTaskBtn">リストに追加する</button>
+            </div>
+
+            <div class="manage-card">
+              <h3 class="manage-title">📝 項目の編集・削除</h3>
+              <div id="manageTaskList"></div>
+            </div>
+
+            <div class="manage-card">
+              <h3 class="manage-title">🔄 チェックの一括リセット</h3>
+              <div class="btn-row" style="margin-bottom:8px;">
+                <button class="action-btn secondary" id="resetDailyBtn" style="flex:1;">日課をリセット</button>
+                <button class="action-btn secondary" id="resetWeeklyBtn" style="flex:1;">週課＆メーターをリセット</button>
+              </div>
+              <button class="action-btn danger" id="factoryResetBtn">初期設定に戻す</button>
+              <p class="note-text">記録や画像はすべてこのスマホの中だけに保存され、外部には送信されません。</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="legal-footer">
+      <div class="legal-copy">© SQUARE ENIX</div>
+      <div>個人制作の非公式ファンツールです</div>
+    </footer>
+
+    <nav class="bottom-nav" aria-label="メインメニュー">
+      <button class="nav-btn active" data-tab="daily">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 3.5h6v3H9z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span class="nav-label">日課</span>
+      </button>
+      <button class="nav-btn" data-tab="weekly">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="2.5"/><path d="M8 2v4M16 2v4M4 9h16"/><path d="M8 13h2M12 13h4M8 17h2M12 17h4"/></svg>
+        <span class="nav-label">週課</span>
+      </button>
+      <button class="nav-btn" data-tab="meters">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8" rx="1"/><rect x="11" y="9" width="3" height="11" rx="1"/><rect x="16" y="6" width="3" height="14" rx="1"/></svg>
+        <span class="nav-label">メーター</span>
+      </button>
+      <button class="nav-btn" data-tab="manage">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="nav-label">管理</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
